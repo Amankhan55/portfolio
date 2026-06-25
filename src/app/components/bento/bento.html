@@ -20,7 +20,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
       <!-- Card 1: Experience Overview & Quick Stats (Spans 2 columns on medium+) -->
-      <div class="md:col-span-2 glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+      <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
         <div class="absolute top-0 right-0 w-48 h-48 bg-accent-cyan/5 blur-3xl group-hover:bg-accent-cyan/10 transition-colors duration-500"></div>
         
         <div>
@@ -29,7 +29,7 @@
             Delivering high-performance, modular enterprise web architectures.
           </h3>
           <p class="text-slate-400 text-sm mt-4 leading-relaxed max-w-xl">
-            Over 8 years of specializing in the Angular ecosystem—transitioning legacy systems, establishing scalable folder structures, and standardizing component libraries across global teams (Cognizant, PwC, TCS).
+            Over 9 years of specializing in the Angular ecosystem—transitioning legacy systems, establishing scalable folder structures, and standardizing component libraries across global teams (Cognizant, PwC, TCS).
           </p>
         </div>
 
@@ -52,7 +52,7 @@
 
       <!-- Card 2: Frontend Powerhouse (Spans 1 column) -->
       @if (getCategory('Frontend Development'); as cat) {
-        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group glow-border-cyan">
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-cyan">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -75,7 +75,7 @@
 
       <!-- Card 3: Leadership & Collaboration (Spans 1 column) -->
       @if (getCategory('Leadership & Methodology'); as cat) {
-        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group glow-border-indigo">
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-indigo">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-accent-indigo/10 border border-accent-indigo/20 flex items-center justify-center text-accent-indigo mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -98,7 +98,7 @@
 
       <!-- Card 4: AI & Developer Productivity (Spans 2 columns on medium+) -->
       @if (getCategory('AI & Developer Productivity'); as cat) {
-        <div class="md:col-span-2 glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group border border-accent-indigo/20 shadow-[0_0_30px_rgba(99,102,241,0.02)]">
+        <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group border border-accent-indigo/20 shadow-[0_0_30px_rgba(99,102,241,0.02)]">
           <!-- Colorful background gradient glow -->
           <div class="absolute bottom-0 right-0 w-80 h-40 bg-gradient-to-tr from-accent-indigo/10 to-accent-cyan/10 blur-3xl opacity-60 pointer-events-none"></div>
           
@@ -131,7 +131,7 @@
 
       <!-- Card 5: Backend & Cloud Integration (Spans 1 column) -->
       @if (getCategory('Backend & Cloud Integration'); as cat) {
-        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -154,7 +154,7 @@
 
       <!-- Card 6: Testing & Tools (Spans 1 column) -->
       @if (getCategory('Testing & Tools'); as cat) {
-        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

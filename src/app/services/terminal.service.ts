@@ -12,12 +12,30 @@ export interface TerminalLine {
 export class TerminalService {
   private readonly portfolioService = inject(PortfolioService);
 
-  public readonly lines = signal<TerminalLine[]>([
-    { text: 'Amanulla Khan OS v1.0.0 (Type "help" for a list of available commands)', type: 'header' },
-    { text: 'Initializing portfolio credentials... Done.', type: 'success' },
-    { text: 'Ready for interaction.', type: 'output' },
-    { text: '', type: 'output' }
-  ]);
+  public readonly lines = signal<TerminalLine[]>([]);
+
+  constructor() {
+    this.runBootSequence();
+  }
+
+  private runBootSequence(): void {
+    const bootSequence: { text: string; type: TerminalLine['type']; delay: number }[] = [
+      { text: '► BOOTING AMANULLA-KHAN-OS v2.0.0...', type: 'header', delay: 0 },
+      { text: 'Loading core system modules...', type: 'output', delay: 250 },
+      { text: '▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ 100% Core systems loaded.', type: 'success', delay: 600 },
+      { text: 'Securing websocket pipeline... Connected.', type: 'output', delay: 900 },
+      { text: 'Initializing portfolio interface... Done.', type: 'success', delay: 1200 },
+      { text: '\nWelcome! You have successfully connected to Amanulla\'s digital portal.', type: 'header', delay: 1500 },
+      { text: 'Type "help" to explore available interactive commands.', type: 'output', delay: 1750 },
+      { text: '', type: 'output', delay: 1750 }
+    ];
+
+    bootSequence.forEach(step => {
+      setTimeout(() => {
+        this.lines.update(prev => [...prev, { text: step.text, type: step.type }]);
+      }, step.delay);
+    });
+  }
 
   public executeCommand(input: string): void {
     const trimmedInput = input.trim().toLowerCase();
