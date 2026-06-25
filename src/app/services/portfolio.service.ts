@@ -34,8 +34,8 @@ export class PortfolioService {
     phone: '+91 9163700627',
     location: 'Kolkata, India 700157',
     summary: 'Frontend Developer and UI/Tech Lead with over 8 years of experience building enterprise-level web applications using Angular, TypeScript, and modern UI frameworks. Proven track record of leading cross-functional teams, establishing modular front-end architectures, and optimizing development workflows with AI-assisted productivity tools. Experienced in REST API integration, micro-frontends, Node.js, and cloud services.',
-    github: 'https://github.com/amanullakhan',
-    linkedin: 'https://linkedin.com/in/amanullakhan'
+    github: 'https://github.com/Amankhan55',
+    linkedin: 'https://www.linkedin.com/in/amanulla-khan-0802/'
   });
 
   public readonly skillCategories = signal<SkillCategory[]>([
@@ -47,11 +47,14 @@ export class PortfolioService {
         'TypeScript',
         'JavaScript (ES6+)',
         'RxJS',
+        'NgRx',
         'Angular Material',
         'PrimeNG',
         'AG Grid',
         'HTML5 / CSS3',
         'SCSS / SASS',
+        'TailWind CSS',
+        'Bootstrap',
         'Component-Based Architecture',
         'Micro Frontend Design'
       ]
@@ -76,6 +79,7 @@ export class PortfolioService {
         'GitHub Copilot',
         'Cursor AI',
         'ChatGPT',
+        'Claude Code',
         'Prompt-Driven Code Generation',
         'AI Refactoring & Workflows'
       ]
@@ -119,7 +123,7 @@ export class PortfolioService {
         'Integrated backend APIs (Java Spring Boot, serverless Node.js) with AWS services like S3 and OpenSearch to drive critical project features.',
         'Implemented responsive design, reusable core component libraries, and accessibility standards to enhance end-user experience across platforms.'
       ],
-      technologies: ['Angular 18', 'TypeScript', 'RxJS', 'Node.js', 'AWS S3', 'AWS OpenSearch', 'Tailwind CSS']
+      technologies: ['Angular 18', 'TypeScript', 'RxJS', 'Node.js', 'AWS S3', 'AWS OpenSearch']
     },
     {
       id: 'pwc',
