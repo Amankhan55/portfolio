@@ -20,7 +20,7 @@
     <!-- Achievements Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       @for (acc of portfolioService.accomplishments(); track acc.title) {
-        <div class="glass-card rounded-3xl p-8 relative overflow-hidden group hover:border-accent-cyan/30 flex flex-col justify-between">
+        <div class="glass-card tilt-card rounded-3xl p-8 relative overflow-hidden group hover:border-accent-cyan/30 flex flex-col justify-between">
           
           <!-- Background Metric Label (e.g., big blurred "30%" in corner) -->
           @if (acc.metric) {

@@ -139,3 +139,113 @@ body {
 .bg-radial-glow-cyan {
   background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
 }
+
+/* Cyberpunk 3D Grid Horizon */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  transform: perspective(400px) rotateX(60deg);
+  transform-origin: top;
+  position: absolute;
+  top: 40%;
+  left: -50%;
+  right: -50%;
+  bottom: -100%;
+  z-index: 0;
+  animation: grid-travel 30s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.9) 75%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.9) 75%, transparent);
+  pointer-events: none;
+}
+
+@keyframes grid-travel {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+/* 3D Tilt Hover Effect */
+.tilt-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  transform: translateY(-8px) scale(1.01) rotateX(3deg) rotateY(-2deg);
+  border-color: rgba(6, 182, 212, 0.3);
+  box-shadow: 
+    0 20px 40px rgba(6, 182, 212, 0.12),
+    0 0 30px rgba(99, 102, 241, 0.08);
+}
+
+/* Floating Wireframe Cube */
+.wireframe-cube {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  transform-style: preserve-3d;
+  animation: cube-spin 20s linear infinite;
+}
+
+.cube-face {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  background: rgba(6, 182, 212, 0.01);
+}
+
+.cube-face-front  { transform: rotateY(  0deg) translateZ(60px); }
+.cube-face-back   { transform: rotateY(180deg) translateZ(60px); }
+.cube-face-left   { transform: rotateY(-90deg) translateZ(60px); }
+.cube-face-right  { transform: rotateY( 90deg) translateZ(60px); }
+.cube-face-top    { transform: rotateX( 90deg) translateZ(60px); }
+.cube-face-bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+@keyframes cube-spin {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+/* 3D Photo Stack */
+.photo-stack-container {
+  position: relative;
+  width: 280px;
+  height: 340px;
+}
+
+.photo-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 4px solid #0f172a;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.6s ease, z-index 0.1s step-end;
+  background-color: #0b1329;
+}
+
+/* Default Offsets & Rotations */
+.photo-card-1 { transform: rotate(-6deg) translate(-15px, -10px); z-index: 10; }
+.photo-card-2 { transform: rotate(4deg) translate(10px, -5px); z-index: 20; }
+.photo-card-3 { transform: rotate(-2deg) translate(-5px, 5px); z-index: 30; }
+.photo-card-4 { transform: rotate(2deg) translate(5px, 10px); z-index: 40; }
+
+/* Fan-out on container hover */
+.photo-stack-container:hover .photo-card-1 { transform: rotate(-16deg) translate(-75px, -20px) scale(0.95); z-index: 10; }
+.photo-stack-container:hover .photo-card-2 { transform: rotate(-6deg) translate(-25px, -35px) scale(0.98); z-index: 20; }
+.photo-stack-container:hover .photo-card-3 { transform: rotate(6deg) translate(25px, -25px) scale(0.98); z-index: 30; }
+.photo-stack-container:hover .photo-card-4 { transform: rotate(16deg) translate(75px, -10px) scale(0.95); z-index: 40; }
+
+/* Pop to front on individual hover */
+.photo-card:hover {
+  z-index: 100 !important;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.6s ease, z-index 0s;
+  transform: scale(1.08) rotate(0deg) translate(0, -15px) !important;
+  box-shadow: 0 25px 50px rgba(6, 182, 212, 0.25);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+

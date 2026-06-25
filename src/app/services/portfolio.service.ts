@@ -33,7 +33,7 @@ export class PortfolioService {
     email: 'amanullakhan0802@outlook.com',
     phone: '+91 9163700627',
     location: 'Kolkata, India 700157',
-    summary: 'Frontend Developer and UI/Tech Lead with over 8 years of experience building enterprise-level web applications using Angular, TypeScript, and modern UI frameworks. Proven track record of leading cross-functional teams, establishing modular front-end architectures, and optimizing development workflows with AI-assisted productivity tools. Experienced in REST API integration, micro-frontends, Node.js, and cloud services.',
+    summary: 'Frontend Developer and UI/Tech Lead with over 9 years of experience building enterprise-level web applications using Angular, TypeScript, and modern UI frameworks. Proven track record of leading cross-functional teams, establishing modular front-end architectures, and optimizing development workflows with AI-assisted productivity tools. Experienced in REST API integration, micro-frontends, Node.js, and cloud services.',
     github: 'https://github.com/Amankhan55',
     linkedin: 'https://www.linkedin.com/in/amanulla-khan-0802/'
   });
