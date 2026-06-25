@@ -1,0 +1,180 @@
+<section id="skills" class="py-24 relative overflow-hidden bg-slate-950/20">
+  <!-- Decorative glows -->
+  <div class="absolute top-1/2 right-0 w-[500px] h-[500px] bg-radial-glow opacity-10 pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-6 relative z-10">
+    <!-- Section Header -->
+    <div class="mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-[10px] font-mono text-accent-cyan uppercase tracking-wider mb-3">
+        Capabilities
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-display font-black text-white">
+        Core Competencies
+      </h2>
+      <p class="text-slate-400 text-sm mt-3 max-w-xl">
+        A curated bento-grid representing my technical specialization, engineering philosophies, and toolsets.
+      </p>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1: Experience Overview & Quick Stats (Spans 2 columns on medium+) -->
+      <div class="md:col-span-2 glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-accent-cyan/5 blur-3xl group-hover:bg-accent-cyan/10 transition-colors duration-500"></div>
+        
+        <div>
+          <span class="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-4">Executive Summary</span>
+          <h3 class="text-2xl font-display font-bold text-white leading-snug">
+            Delivering high-performance, modular enterprise web architectures.
+          </h3>
+          <p class="text-slate-400 text-sm mt-4 leading-relaxed max-w-xl">
+            Over 8 years of specializing in the Angular ecosystem—transitioning legacy systems, establishing scalable folder structures, and standardizing component libraries across global teams (Cognizant, PwC, TCS).
+          </p>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-3 gap-4 border-t border-slate-800/60 pt-8 mt-8">
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-extrabold text-accent-cyan text-glow-cyan">8+ Yrs</span>
+            <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1">Angular Exp</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-extrabold text-accent-indigo text-glow-indigo">4+ Yrs</span>
+            <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1">UI Team Lead</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-2xl sm:text-3xl font-display font-extrabold text-accent-emerald">30%</span>
+            <span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1">Dev Boost</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Frontend Powerhouse (Spans 1 column) -->
+      @if (getCategory('Frontend Development'); as cat) {
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group glow-border-cyan">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">{{ cat.name }}</h3>
+            <p class="text-slate-400 text-xs mt-2">Core architecture and responsive styling capabilities.</p>
+            
+            <div class="flex flex-wrap gap-1.5 mt-6">
+              @for (skill of cat.skills; track skill) {
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-800/80 text-[10px] font-mono text-slate-300">
+                  {{ skill }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Card 3: Leadership & Collaboration (Spans 1 column) -->
+      @if (getCategory('Leadership & Methodology'); as cat) {
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group glow-border-indigo">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-accent-indigo/10 border border-accent-indigo/20 flex items-center justify-center text-accent-indigo mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">{{ cat.name }}</h3>
+            <p class="text-slate-400 text-xs mt-2">Cross-functional management and process optimization.</p>
+            
+            <div class="flex flex-wrap gap-1.5 mt-6">
+              @for (skill of cat.skills; track skill) {
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-800/80 text-[10px] font-mono text-slate-300">
+                  {{ skill }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Card 4: AI & Developer Productivity (Spans 2 columns on medium+) -->
+      @if (getCategory('AI & Developer Productivity'); as cat) {
+        <div class="md:col-span-2 glass-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group border border-accent-indigo/20 shadow-[0_0_30px_rgba(99,102,241,0.02)]">
+          <!-- Colorful background gradient glow -->
+          <div class="absolute bottom-0 right-0 w-80 h-40 bg-gradient-to-tr from-accent-indigo/10 to-accent-cyan/10 blur-3xl opacity-60 pointer-events-none"></div>
+          
+          <div>
+            <div class="flex items-center gap-2.5 mb-6">
+              <div class="w-10 h-10 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-accent-cyan font-semibold uppercase tracking-wider">Future-Ready Engineering</span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white">AI-Powered Developer Workflow</h3>
+            <p class="text-slate-400 text-sm mt-3 leading-relaxed max-w-xl">
+              Pioneering the integration of prompt-driven engineering (Cursor, Copilot, ChatGPT) into daily development tasks. Leveraging generative models for automated unit test scaffolding, rapid refactoring, and code explanation to achieve up to 30% efficiency increases.
+            </p>
+            
+            <div class="flex flex-wrap gap-2 mt-6">
+              @for (skill of cat.skills; track skill) {
+                <span class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800/90 text-xs font-mono text-accent-cyan flex items-center gap-1.5">
+                  <span class="w-1 h-1 rounded-full bg-accent-cyan"></span>
+                  {{ skill }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Card 5: Backend & Cloud Integration (Spans 1 column) -->
+      @if (getCategory('Backend & Cloud Integration'); as cat) {
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Backend & Cloud</h3>
+            <p class="text-slate-400 text-xs mt-2">API, storage, and text-search engine integrations.</p>
+            
+            <div class="flex flex-wrap gap-1.5 mt-6">
+              @for (skill of cat.skills; track skill) {
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-800/80 text-[10px] font-mono text-slate-300">
+                  {{ skill }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Card 6: Testing & Tools (Spans 1 column) -->
+      @if (getCategory('Testing & Tools'); as cat) {
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h5a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-5"/><path d="M12 13h2"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Testing & Tooling</h3>
+            <p class="text-slate-400 text-xs mt-2">CLI scripts, bundlers, and testing runners.</p>
+            
+            <div class="flex flex-wrap gap-1.5 mt-6">
+              @for (skill of cat.skills; track skill) {
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-800/80 text-[10px] font-mono text-slate-300">
+                  {{ skill }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</section>

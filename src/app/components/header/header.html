@@ -1,0 +1,72 @@
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-5xl z-50">
+  <div class="glass rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-black/40 border border-white/5">
+    
+    <!-- Logo Monogram -->
+    <a href="#" class="flex items-center gap-3.5 group">
+      <img 
+        src="/logo.png" 
+        alt="AK Logo" 
+        class="w-10 h-10 object-cover rounded-xl border border-slate-800/80 shadow-lg shadow-accent-indigo/10 group-hover:shadow-accent-cyan/20 group-hover:scale-105 transition-all duration-300"
+      />
+      <div class="hidden sm:flex flex-col">
+        <span class="font-display font-bold text-sm tracking-wide text-white group-hover:text-accent-cyan transition-colors">Amanulla Khan</span>
+        <span class="text-[10px] text-slate-400 font-mono">UI & Tech Lead</span>
+      </div>
+    </a>
+
+    <!-- Navigation Menu -->
+    <nav class="hidden md:flex items-center gap-1.5">
+      @for (item of navItems(); track item.label) {
+        <a 
+          [href]="item.href"
+          (click)="setActive(item.label)"
+          [class]="activeItem() === item.label 
+            ? 'px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-accent-cyan border border-white/5 shadow-inner transition-all duration-300' 
+            : 'px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition-all duration-300'"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <!-- Call-To-Action and Availability -->
+    <div class="flex items-center gap-4">
+      <!-- Status Badge -->
+      <div class="flex items-center gap-2 bg-accent-emerald/10 border border-accent-emerald/20 px-3 py-1.5 rounded-full">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-emerald"></span>
+        </span>
+        <span class="text-[10px] font-mono font-semibold text-accent-emerald uppercase tracking-wider hidden xs:inline">Available</span>
+      </div>
+
+      <!-- Download CV Button -->
+      <a 
+        href="/resume.pdf"
+        download="Amanulla_Khan_Resume.pdf"
+        class="relative inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-xl hover:border-accent-cyan/40 hover:bg-accent-cyan/20 active:scale-95 transition-all duration-300 group"
+        title="Download Resume PDF"
+      >
+        <span class="relative flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>CV</span>
+        </span>
+      </a>
+
+      <!-- Let's Talk CTA -->
+      <a 
+        href="#terminal"
+        class="relative inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-slate-900 border border-slate-800 rounded-xl hover:border-accent-cyan/40 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] active:scale-95 transition-all duration-300 group"
+      >
+        <span class="relative flex items-center gap-1.5">
+          <span>Interact</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-accent-cyan group-hover:translate-x-0.5 transition-all">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>

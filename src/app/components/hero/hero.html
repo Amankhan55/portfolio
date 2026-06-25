@@ -1,0 +1,84 @@
+<section id="profile" class="min-h-screen pt-28 pb-16 flex flex-col justify-center relative overflow-hidden bg-grid-pattern">
+  
+  <!-- Glowing Background Orbs -->
+  <div class="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-accent-cyan/15 blur-[100px] animate-float pointer-events-none"></div>
+  <div class="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full bg-accent-indigo/15 blur-[120px] animate-float-delayed pointer-events-none"></div>
+  
+  <div class="max-w-5xl mx-auto px-6 w-full flex flex-col items-center text-center relative z-10">
+    
+    <!-- Available for hire capsule/pill -->
+    <div class="inline-flex items-center gap-2 bg-slate-900/80 border border-slate-800/80 px-4 py-1.5 rounded-full mb-8 shadow-xl animate-float">
+      <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+      <span class="text-xs font-mono font-medium text-slate-300">Welcome to my digital space</span>
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tight leading-[1.15] text-white">
+      Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-accent-indigo to-accent-indigo/80">Amanulla Khan</span>
+    </h1>
+
+    <!-- Typed Animation Subtitle -->
+    <div class="h-10 md:h-12 mt-6 flex items-center justify-center">
+      <h2 class="text-xl sm:text-2xl md:text-3xl font-display font-bold text-slate-300">
+        I am a <span class="text-accent-cyan text-glow-cyan font-mono font-medium">{{ typedText() }}</span><span class="w-1 h-6 sm:h-8 ml-1 inline-block bg-accent-cyan animate-pulse">|</span>
+      </h2>
+    </div>
+
+    <!-- Profile Summary Description -->
+    <p class="max-w-2xl text-sm sm:text-base text-slate-400 font-sans leading-relaxed mt-6">
+      {{ portfolioService.personalInfo().summary }}
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
+      <!-- Primary Action -->
+      <a 
+        href="#skills"
+        class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-indigo font-semibold text-sm text-white shadow-lg shadow-accent-indigo/15 hover:shadow-accent-cyan/25 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-95 transition-all duration-300 group"
+      >
+        <span class="flex items-center gap-2">
+          <span>View Credentials</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-y-0.5 transition-transform">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Resume Download Action -->
+      <a 
+        href="/resume.pdf"
+        download="Amanulla_Khan_Resume.pdf"
+        class="px-7 py-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 font-semibold text-sm text-slate-300 hover:text-white hover:border-accent-cyan/40 hover:bg-slate-900/40 hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+      >
+        <span class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent-cyan">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download CV</span>
+        </span>
+      </a>
+
+      <!-- Secondary Action -->
+      <a 
+        href="#terminal"
+        class="px-7 py-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 font-semibold text-sm text-slate-300 hover:text-white hover:border-accent-cyan/40 hover:bg-slate-900/40 hover:shadow-[0_0_20px_rgba(6,182,212,0.1)] hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
+      >
+        <span class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent-cyan">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+          </svg>
+          <span>Launch Console</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="mt-20 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Scroll to Explore</span>
+      <div class="w-5 h-8 rounded-full border-2 border-slate-800 flex justify-center p-1">
+        <div class="w-1.5 h-2 bg-slate-500 rounded-full"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
