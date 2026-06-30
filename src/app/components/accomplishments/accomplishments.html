@@ -5,7 +5,7 @@
   <div class="max-w-5xl mx-auto px-6 relative z-10">
     
     <!-- Section Header -->
-    <div class="mb-16">
+    <div class="mb-16" appReveal>
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-[10px] font-mono text-accent-cyan uppercase tracking-wider mb-3">
         Milestones
       </div>
@@ -19,10 +19,10 @@
 
     <!-- Achievements Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      @for (acc of portfolioService.accomplishments(); track acc.title) {
-        <div class="glass-card tilt-card rounded-3xl p-8 relative overflow-hidden group hover:border-accent-cyan/30 flex flex-col justify-between">
+      @for (acc of portfolioService.accomplishments(); track acc.title; let i = $index) {
+        <div class="glass-card tilt-card rounded-3xl p-8 relative overflow-hidden group hover:border-accent-cyan/30 flex flex-col justify-between" [appReveal]="i * 100">
           
-          <!-- Background Metric Label (e.g., big blurred "30%" in corner) -->
+          <!-- Background Metric Label -->
           @if (acc.metric) {
             <div class="absolute -bottom-6 -right-6 text-[100px] font-display font-black text-accent-cyan/5 select-none pointer-events-none group-hover:text-accent-cyan/10 transition-colors duration-300">
               {{ acc.metric }}

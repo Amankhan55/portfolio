@@ -6,7 +6,7 @@
   <div class="max-w-4xl mx-auto px-6 relative z-10">
     
     <!-- Section Header -->
-    <div class="mb-12 text-center">
+    <div class="mb-12 text-center" appReveal>
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-[10px] font-mono text-accent-cyan uppercase tracking-wider mb-3">
         Interactive Playground
       </div>
@@ -14,12 +14,12 @@
         Developer Console
       </h2>
       <p class="text-slate-400 text-sm mt-3 max-w-lg mx-auto">
-        Query my resume and professional credentials in real-time. Type commands or click the interactive shortcuts.
+        Query my resume and professional credentials in real-time. Type commands, use <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400">↑↓</kbd> for history, or <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] font-mono text-slate-400">Tab</kbd> to autocomplete.
       </p>
     </div>
 
     <!-- Terminal Window Frame -->
-    <div class="glass-card rounded-2xl border border-slate-800/80 overflow-hidden shadow-2xl shadow-black/80">
+    <div class="glass-card rounded-2xl border border-slate-800/80 overflow-hidden shadow-2xl shadow-black/80" appReveal="100">
       
       <!-- Top Window Bar (Mac style) -->
       <div class="bg-slate-950/80 px-5 py-3.5 flex items-center justify-between border-b border-slate-900">
@@ -31,7 +31,7 @@
         </div>
         <!-- Title -->
         <span class="text-[11px] font-mono text-slate-400 tracking-wider">amanulla-khan@portfolio-cli: ~</span>
-        <!-- Right side placeholder -->
+        <!-- Right side -->
         <span class="w-12 text-[10px] font-mono text-slate-600 text-right">zsh</span>
       </div>
 
@@ -67,6 +67,7 @@
             type="text" 
             [value]="commandInput()"
             (input)="commandInput.set($any($event.target).value)"
+            (keydown)="onKeyDown($event)"
             placeholder="type 'help' or click suggestions below..." 
             class="flex-1 bg-transparent border-none outline-none text-slate-200 font-mono text-xs sm:text-sm placeholder-slate-700 caret-accent-cyan"
             autofocus
@@ -80,7 +81,7 @@
     </div>
 
     <!-- Suggestion Chips / Shortcuts -->
-    <div class="mt-6 flex flex-col items-center gap-3">
+    <div class="mt-6 flex flex-col items-center gap-3" appReveal="200">
       <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Click to Quick-Query Console</span>
       <div class="flex flex-wrap justify-center gap-2 max-w-2xl">
         @for (suggestion of suggestions(); track suggestion) {

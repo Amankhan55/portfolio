@@ -42,12 +42,15 @@
   }
 }
 
-/* Base Elements Styling */
+/* =========================================
+   Base Elements Styling
+   ========================================= */
 html {
   scroll-behavior: smooth;
   background-color: var(--color-bg-obsidian);
   color: #f8fafc;
   font-family: var(--font-sans);
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 body {
@@ -58,32 +61,17 @@ body {
 }
 
 /* Custom Minimal Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #030712;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 9999px;
-  border: 2px solid #030712;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; border: 2px solid #030712; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
 
 /* Selection Highlight */
-::selection {
-  background-color: rgba(99, 102, 241, 0.3);
-  color: #ffffff;
-}
+::selection { background-color: rgba(99, 102, 241, 0.3); color: #ffffff; }
 
-/* Utility Classes */
+/* =========================================
+   Utility Classes
+   ========================================= */
 .glass {
   background: rgba(11, 15, 26, 0.6);
   backdrop-filter: blur(12px);
@@ -105,44 +93,26 @@ body {
   transform: translateY(-2px);
 }
 
-.text-glow-cyan {
-  text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-}
-
-.text-glow-indigo {
-  text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-}
-
-.glow-border-cyan:hover {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
-  border-color: rgba(6, 182, 212, 0.5);
-}
-
-.glow-border-indigo:hover {
-  box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
-  border-color: rgba(99, 102, 241, 0.5);
-}
+.text-glow-cyan { text-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
+.text-glow-indigo { text-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+.glow-border-cyan:hover { box-shadow: 0 0 20px rgba(6, 182, 212, 0.25); border-color: rgba(6, 182, 212, 0.5); }
+.glow-border-indigo:hover { box-shadow: 0 0 20px rgba(99, 102, 241, 0.25); border-color: rgba(99, 102, 241, 0.5); }
 
 /* Tech Grid Pattern Background */
 .bg-grid-pattern {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
 }
 
 /* Radial Light Gradients */
-.bg-radial-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
-}
-
-.bg-radial-glow-cyan {
-  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 60%);
-}
+.bg-radial-glow { background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 60%); }
+.bg-radial-glow-cyan { background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 60%); }
 
 /* Cyberpunk 3D Grid Horizon */
 .cyber-grid {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
@@ -174,7 +144,7 @@ body {
 .tilt-card:hover {
   transform: translateY(-8px) scale(1.01) rotateX(3deg) rotateY(-2deg);
   border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: 
+  box-shadow:
     0 20px 40px rgba(6, 182, 212, 0.12),
     0 0 30px rgba(99, 102, 241, 0.08);
 }
@@ -209,11 +179,7 @@ body {
 }
 
 /* 3D Photo Stack */
-.photo-stack-container {
-  position: relative;
-  width: 280px;
-  height: 340px;
-}
+.photo-stack-container { position: relative; width: 280px; height: 340px; }
 
 .photo-card {
   position: absolute;
@@ -227,19 +193,16 @@ body {
   background-color: #0b1329;
 }
 
-/* Default Offsets & Rotations */
 .photo-card-1 { transform: rotate(-6deg) translate(-15px, -10px); z-index: 10; }
 .photo-card-2 { transform: rotate(4deg) translate(10px, -5px); z-index: 20; }
 .photo-card-3 { transform: rotate(-2deg) translate(-5px, 5px); z-index: 30; }
 .photo-card-4 { transform: rotate(2deg) translate(5px, 10px); z-index: 40; }
 
-/* Fan-out on container hover */
 .photo-stack-container:hover .photo-card-1 { transform: rotate(-16deg) translate(-75px, -20px) scale(0.95); z-index: 10; }
 .photo-stack-container:hover .photo-card-2 { transform: rotate(-6deg) translate(-25px, -35px) scale(0.98); z-index: 20; }
 .photo-stack-container:hover .photo-card-3 { transform: rotate(6deg) translate(25px, -25px) scale(0.98); z-index: 30; }
 .photo-stack-container:hover .photo-card-4 { transform: rotate(16deg) translate(75px, -10px) scale(0.95); z-index: 40; }
 
-/* Pop to front on individual hover */
 .photo-card:hover {
   z-index: 100 !important;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.6s ease, z-index 0s;
@@ -248,4 +211,147 @@ body {
   border-color: rgba(6, 182, 212, 0.5);
 }
 
+/* =========================================
+   Scroll-Reveal Animations
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   Cursor Spotlight
+   ========================================= */
+.cursor-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    600px circle at var(--cursor-x, -9999px) var(--cursor-y, -9999px),
+    rgba(6, 182, 212, 0.04),
+    transparent 40%
+  );
+}
+
+/* =========================================
+   Global Toast Notification
+   ========================================= */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  background: rgba(3, 7, 18, 0.85);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  color: #06b6d4;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  box-shadow: 0 8px 32px rgba(6, 182, 212, 0.12);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* =========================================
+   Mobile Menu Overlay
+   ========================================= */
+.mobile-menu-overlay {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  animation: menu-drop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes menu-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   Testimonial Carousel
+   ========================================= */
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   Skill Progress Bars
+   ========================================= */
+@keyframes bar-grow {
+  from { width: 0; }
+  to { width: var(--bar-width); }
+}
+
+.skill-bar-fill {
+  animation: bar-grow 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-play-state: paused;
+}
+
+.skill-bar-fill.animate {
+  animation-play-state: running;
+}
+
+/* =========================================
+   Light Theme Overrides
+   ========================================= */
+html[data-theme="light"] {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  --color-bg-obsidian: #f1f5f9;
+  --color-bg-card: #ffffff;
+  --color-accent-cyan: #0891b2;
+  --color-accent-indigo: #4338ca;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track { background: #e2e8f0; }
+html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #94a3b8; border-color: #e2e8f0; }
+
+html[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] .glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] .glass-card:hover {
+  border-color: rgba(8, 145, 178, 0.35);
+  box-shadow: 0 0 30px rgba(8, 145, 178, 0.12);
+}
+
+html[data-theme="light"] .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .cursor-spotlight {
+  background: radial-gradient(
+    600px circle at var(--cursor-x, -9999px) var(--cursor-y, -9999px),
+    rgba(8, 145, 178, 0.06),
+    transparent 40%
+  );
+}

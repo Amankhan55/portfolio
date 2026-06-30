@@ -6,7 +6,7 @@
   <div class="max-w-5xl mx-auto px-6 relative z-10">
     
     <!-- Section Header -->
-    <div class="mb-16">
+    <div class="mb-16" appReveal>
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-[10px] font-mono text-accent-indigo uppercase tracking-wider mb-3">
         Journey
       </div>
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Timeline Split-Pane Layout -->
-    <div class="flex flex-col md:flex-row items-start gap-8 lg:gap-12 mt-12">
+    <div class="flex flex-col md:flex-row items-start gap-8 lg:gap-12 mt-12" appReveal="100">
       
       <!-- Left Pane: Interactive Company Tabs -->
       <div class="w-full md:w-64 shrink-0 flex flex-row md:flex-col border-b md:border-b-0 md:border-l border-slate-850/60 overflow-x-auto md:overflow-x-visible pb-3 md:pb-0 scrollbar-none gap-2">
@@ -38,8 +38,8 @@
         }
       </div>
 
-      <!-- Right Pane: Expanded Job Dashboard (Fades in dynamically) -->
-      @if (getSelectedJob(); as job) {
+      <!-- Right Pane: Expanded Job Dashboard -->
+      @if (selectedJob(); as job) {
         <div class="flex-1 w-full min-h-[400px] glass-card rounded-3xl p-8 relative overflow-hidden shadow-2xl">
           <!-- Subtle decoration -->
           <div class="absolute top-0 right-0 w-36 h-36 bg-accent-indigo/5 blur-2xl pointer-events-none"></div>
@@ -65,11 +65,10 @@
 
           <!-- Highlight Achievements -->
           <div class="space-y-4">
-            <h4 class="text-xs font-mono text-slate-500 uppercase tracking-widest">Key Deliverables & Accomplishments</h4>
+            <h4 class="text-xs font-mono text-slate-500 uppercase tracking-widest">Key Deliverables &amp; Accomplishments</h4>
             <ul class="space-y-3">
               @for (highlight of job.highlights; track highlight) {
                 <li class="flex items-start gap-3.5 text-sm text-slate-300 leading-relaxed">
-                  <!-- Custom Bullet Icon -->
                   <span class="w-1.5 h-1.5 rounded-sm bg-accent-cyan shrink-0 mt-2"></span>
                   <span>{{ highlight }}</span>
                 </li>

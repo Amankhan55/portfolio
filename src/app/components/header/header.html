@@ -1,5 +1,5 @@
 <header class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-5xl z-50">
-  <div class="glass rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-black/40 border border-white/5">
+  <div class="glass rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-black/40 border border-white/5 relative">
     
     <!-- Logo Monogram -->
     <a href="#" class="flex items-center gap-3.5 group">
@@ -10,44 +10,45 @@
       />
       <div class="hidden sm:flex flex-col">
         <span class="font-display font-bold text-sm tracking-wide text-white group-hover:text-accent-cyan transition-colors">Amanulla Khan</span>
-        <span class="text-[10px] text-slate-400 font-mono">UI & Tech Lead</span>
+        <span class="text-[10px] text-slate-400 font-mono">UI &amp; Tech Lead</span>
       </div>
     </a>
 
-    <!-- Navigation Menu -->
-    <nav class="hidden md:flex items-center gap-1.5">
+    <!-- Desktop Navigation Menu -->
+    <nav class="hidden md:flex items-center gap-1">
       @for (item of navItems(); track item.label) {
         <a 
           [href]="item.href"
           (click)="setActive(item.label)"
           [class]="activeItem() === item.label 
-            ? 'px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-accent-cyan border border-white/5 shadow-inner transition-all duration-300' 
-            : 'px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition-all duration-300'"
+            ? 'px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-accent-cyan border border-white/5 shadow-inner transition-all duration-300' 
+            : 'px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 border border-transparent transition-all duration-300'"
         >
           {{ item.label }}
         </a>
       }
     </nav>
 
-    <!-- Call-To-Action and Availability -->
-    <div class="flex items-center gap-4">
-      <!-- Status Badge -->
-      <div class="flex items-center gap-2 bg-accent-emerald/10 border border-accent-emerald/20 px-3 py-1.5 rounded-full">
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2.5">
+
+      <!-- Availability Status Badge (desktop) -->
+      <div class="hidden sm:flex items-center gap-2 bg-accent-emerald/10 border border-accent-emerald/20 px-3 py-1.5 rounded-full">
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-emerald"></span>
         </span>
-        <span class="text-[10px] font-mono font-semibold text-accent-emerald uppercase tracking-wider hidden xs:inline">Available</span>
+        <span class="text-[10px] font-mono font-semibold text-accent-emerald uppercase tracking-wider">Available</span>
       </div>
 
-      <!-- Download CV Button -->
+      <!-- Download CV Button (desktop) -->
       <a 
         href="/resume.pdf"
         download="Amanulla_Khan_Resume.pdf"
-        class="relative inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-xl hover:border-accent-cyan/40 hover:bg-accent-cyan/20 active:scale-95 transition-all duration-300 group"
+        class="hidden sm:inline-flex relative items-center justify-center px-3.5 py-2 text-xs font-semibold text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/20 rounded-xl hover:border-accent-cyan/40 hover:bg-accent-cyan/20 active:scale-95 transition-all duration-300"
         title="Download Resume PDF"
       >
-        <span class="relative flex items-center gap-1.5">
+        <span class="flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
@@ -55,18 +56,70 @@
         </span>
       </a>
 
-      <!-- Let's Talk CTA -->
-      <a 
-        href="#terminal"
-        class="relative inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-slate-900 border border-slate-800 rounded-xl hover:border-accent-cyan/40 hover:shadow-[0_0_15px_rgba(6,182,212,0.15)] active:scale-95 transition-all duration-300 group"
+      <!-- Dark/Light Theme Toggle -->
+      <button 
+        (click)="themeService.toggle()"
+        class="w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-accent-cyan hover:border-accent-cyan/30 hover:shadow-[0_0_12px_rgba(6,182,212,0.15)] active:scale-95 transition-all duration-300"
+        [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
       >
-        <span class="relative flex items-center gap-1.5">
-          <span>Interact</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 group-hover:text-accent-cyan group-hover:translate-x-0.5 transition-all">
-            <path d="m9 18 6-6-6-6"/>
+        @if (themeService.isDark()) {
+          <!-- Sun icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-        </span>
-      </a>
+        } @else {
+          <!-- Moon icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        }
+      </button>
+
+      <!-- Hamburger Menu Button (mobile only) -->
+      <button
+        (click)="toggleMobileMenu()"
+        class="md:hidden w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center justify-center gap-1.5 hover:border-accent-cyan/30 active:scale-95 transition-all duration-300"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        <span [class]="'w-4 h-0.5 bg-slate-300 transition-all duration-300 ' + (isMobileMenuOpen() ? 'rotate-45 translate-y-2' : '')"></span>
+        <span [class]="'w-4 h-0.5 bg-slate-300 transition-all duration-300 ' + (isMobileMenuOpen() ? 'opacity-0 scale-x-0' : '')"></span>
+        <span [class]="'w-4 h-0.5 bg-slate-300 transition-all duration-300 ' + (isMobileMenuOpen() ? '-rotate-45 -translate-y-2' : '')"></span>
+      </button>
     </div>
+
+    <!-- Mobile Menu Dropdown -->
+    @if (isMobileMenuOpen()) {
+      <div class="mobile-menu-overlay md:hidden glass rounded-2xl p-3 border border-white/5 shadow-2xl flex flex-col gap-1">
+        @for (item of navItems(); track item.label) {
+          <a
+            [href]="item.href"
+            (click)="setActive(item.label); closeMobileMenu()"
+            [class]="activeItem() === item.label
+              ? 'px-4 py-3 rounded-xl text-sm font-medium text-accent-cyan bg-white/5 border border-white/5 transition-all'
+              : 'px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all'"
+          >
+            {{ item.label }}
+          </a>
+        }
+        <div class="border-t border-slate-800/60 mt-2 pt-3 px-2 flex items-center justify-between">
+          <a 
+            href="/resume.pdf"
+            download="Amanulla_Khan_Resume.pdf"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-cyan"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download CV
+          </a>
+          <div class="flex items-center gap-1.5 text-[10px] font-mono text-accent-emerald">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-emerald animate-pulse"></span>
+            Available
+          </div>
+        </div>
+      </div>
+    }
+
   </div>
 </header>

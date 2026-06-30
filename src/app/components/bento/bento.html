@@ -4,7 +4,7 @@
 
   <div class="max-w-5xl mx-auto px-6 relative z-10">
     <!-- Section Header -->
-    <div class="mb-16">
+    <div class="mb-16" appReveal>
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-full text-[10px] font-mono text-accent-cyan uppercase tracking-wider mb-3">
         Capabilities
       </div>
@@ -19,8 +19,8 @@
     <!-- Bento Grid Container -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-      <!-- Card 1: Experience Overview & Quick Stats (Spans 2 columns on medium+) -->
-      <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+      <!-- Card 1: Experience Overview & Quick Stats -->
+      <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group" appReveal>
         <div class="absolute top-0 right-0 w-48 h-48 bg-accent-cyan/5 blur-3xl group-hover:bg-accent-cyan/10 transition-colors duration-500"></div>
         
         <div>
@@ -50,9 +50,9 @@
         </div>
       </div>
 
-      <!-- Card 2: Frontend Powerhouse (Spans 1 column) -->
-      @if (getCategory('Frontend Development'); as cat) {
-        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-cyan">
+      <!-- Card 2: Frontend Powerhouse -->
+      @if (frontendCat(); as cat) {
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-cyan" appReveal="100">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -73,9 +73,9 @@
         </div>
       }
 
-      <!-- Card 3: Leadership & Collaboration (Spans 1 column) -->
-      @if (getCategory('Leadership & Methodology'); as cat) {
-        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-indigo">
+      <!-- Card 3: Leadership & Collaboration -->
+      @if (leadershipCat(); as cat) {
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group glow-border-indigo" appReveal="150">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-accent-indigo/10 border border-accent-indigo/20 flex items-center justify-center text-accent-indigo mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -96,10 +96,9 @@
         </div>
       }
 
-      <!-- Card 4: AI & Developer Productivity (Spans 2 columns on medium+) -->
-      @if (getCategory('AI & Developer Productivity'); as cat) {
-        <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group border border-accent-indigo/20 shadow-[0_0_30px_rgba(99,102,241,0.02)]">
-          <!-- Colorful background gradient glow -->
+      <!-- Card 4: AI & Developer Productivity -->
+      @if (aiCat(); as cat) {
+        <div class="md:col-span-2 glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group border border-accent-indigo/20" appReveal="200">
           <div class="absolute bottom-0 right-0 w-80 h-40 bg-gradient-to-tr from-accent-indigo/10 to-accent-cyan/10 blur-3xl opacity-60 pointer-events-none"></div>
           
           <div>
@@ -129,16 +128,54 @@
         </div>
       }
 
-      <!-- Card 5: Backend & Cloud Integration (Spans 1 column) -->
-      @if (getCategory('Backend & Cloud Integration'); as cat) {
-        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+      <!-- Card 5: Skills Radar Chart -->
+      <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col items-center justify-center group" appReveal="250">
+        <span class="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-4 self-start">Skill Radar</span>
+        <svg viewBox="0 0 200 200" class="w-full max-w-[180px]" aria-label="Skill radar chart">
+          <!-- Grid rings -->
+          @for (ring of [0.25, 0.5, 0.75, 1.0]; track ring) {
+            <polygon
+              [attr.points]="getGridPolygon(ring)"
+              fill="none"
+              stroke="rgba(99,102,241,0.12)"
+              stroke-width="1"
+            />
+          }
+
+          <!-- Radar fill -->
+          <polygon
+            [attr.points]="radarPoints()"
+            fill="rgba(6,182,212,0.15)"
+            stroke="rgba(6,182,212,0.6)"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+
+          <!-- Labels -->
+          @for (item of radarLabels(); track item.label) {
+            <text
+              [attr.x]="item.pos.x"
+              [attr.y]="item.pos.y"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              fill="rgba(148,163,184,0.9)"
+              font-size="8"
+              font-family="'Fira Code', monospace"
+            >{{ item.label }}</text>
+          }
+        </svg>
+      </div>
+
+      <!-- Card 6: Backend & Cloud Integration -->
+      @if (backendCat(); as cat) {
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700" appReveal="300">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-white">Backend & Cloud</h3>
+            <h3 class="font-display font-bold text-lg text-white">Backend &amp; Cloud</h3>
             <p class="text-slate-400 text-xs mt-2">API, storage, and text-search engine integrations.</p>
             
             <div class="flex flex-wrap gap-1.5 mt-6">
@@ -152,16 +189,16 @@
         </div>
       }
 
-      <!-- Card 6: Testing & Tools (Spans 1 column) -->
-      @if (getCategory('Testing & Tools'); as cat) {
-        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700">
+      <!-- Card 7: Testing & Tools -->
+      @if (testingCat(); as cat) {
+        <div class="glass-card tilt-card rounded-3xl p-8 flex flex-col justify-between group hover:border-slate-700" appReveal="350">
           <div>
             <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 mb-6">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h5a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-5"/><path d="M12 13h2"/>
               </svg>
             </div>
-            <h3 class="font-display font-bold text-lg text-white">Testing & Tooling</h3>
+            <h3 class="font-display font-bold text-lg text-white">Testing &amp; Tooling</h3>
             <p class="text-slate-400 text-xs mt-2">CLI scripts, bundlers, and testing runners.</p>
             
             <div class="flex flex-wrap gap-1.5 mt-6">

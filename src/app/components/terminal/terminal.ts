@@ -12,45 +12,83 @@ export class TerminalComponent {
   public readonly terminalService = inject(TerminalService);
 
   public readonly commandInput = signal<string>('');
-  
+
   public readonly suggestions = signal<string[]>([
     'help',
     'about',
     'skills',
     'experience',
+    'projects',
     'accomplishments',
     'contact',
+    'whoami',
+    'date',
     'resume',
-    'clear'
+    'socials',
+    'clear',
   ]);
+
+  /** Command history navigation index (-1 = no active history position) */
+  private historyIndex = -1;
 
   @ViewChild('scrollContainer') private scrollContainer!: ElementRef<HTMLDivElement>;
 
   constructor() {
-    // Whenever lines update, scroll to the bottom of the terminal window
+    // Auto-scroll whenever lines update
     effect(() => {
-      // Access the signal to register the dependency
       const _ = this.terminalService.lines();
-      
-      // Delay slightly to allow DOM to render
       setTimeout(() => this.scrollToBottom(), 50);
     });
   }
 
   public onSubmit(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-    }
-    
+    if (event) event.preventDefault();
     const cmd = this.commandInput().trim();
     if (!cmd) return;
-
+    this.historyIndex = -1;
     this.terminalService.executeCommand(cmd);
     this.commandInput.set('');
   }
 
   public runSuggestedCommand(cmd: string): void {
     this.terminalService.executeCommand(cmd);
+  }
+
+  /** Handle ↑, ↓ (history navigation) and Tab (autocomplete) */
+  public onKeyDown(event: KeyboardEvent): void {
+    const history = this.terminalService.history;
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (history.length === 0) return;
+      if (this.historyIndex < history.length - 1) {
+        this.historyIndex++;
+      }
+      this.commandInput.set(history[history.length - 1 - this.historyIndex]);
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (this.historyIndex > 0) {
+        this.historyIndex--;
+        this.commandInput.set(history[history.length - 1 - this.historyIndex]);
+      } else {
+        this.historyIndex = -1;
+        this.commandInput.set('');
+      }
+    }
+
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const current = this.commandInput().trim().toLowerCase();
+      if (!current) return;
+      const match = this.terminalService.availableCommands.find((cmd) =>
+        cmd.startsWith(current)
+      );
+      if (match) {
+        this.commandInput.set(match);
+      }
+    }
   }
 
   private scrollToBottom(): void {
